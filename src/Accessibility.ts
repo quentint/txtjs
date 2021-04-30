@@ -28,7 +28,7 @@ export default class Accessibility {
     });
     const len = data.length;
     let out = "";
-    const currentStage = data[0].stage;
+    const currentStage = len > 0 ? data[0].stage : null;
     if (!currentStage) {
       Accessibility.clear();
       return;
