@@ -27,7 +27,7 @@ if os.path.exists( OUT_PATH ):
 os.mkdir( OUT_PATH )
 
 def save_data( path , data ):
-    f = open( path , 'w+')
+    f = open( path , 'wb+')
     f.write( data )
     f.close()
 
@@ -128,15 +128,15 @@ def svg_to_txt():
         font_ligatures = {}
 
         #OFFSET EXTRACTION
-        if VERTICAL_OFFSET.has_key( font_id ):
+        if font_id in VERTICAL_OFFSET:
             target = VERTICAL_OFFSET[ font_id ]
-            if target.has_key( 'top' ):
+            if 'top' in target:
                 out += '0|top|' + str( target[ 'top' ] ) + '\n'
 
-            if target.has_key( 'middle' ):
+            if 'middle' in target:
                 out += '0|middle|' + str( target[ 'middle' ] ) + '\n'
 
-            if target.has_key( 'bottom' ):
+            if 'bottom' in target:
                 out += '0|bottom|' + str( target[ 'bottom' ] ) + '\n'
 
         #PROPERTY EXTRACTION
@@ -211,10 +211,10 @@ def svg_to_txt():
                     unicode_str = i['unicode']
                 else:
                     unicode_str = str( ord( i['unicode'] ) )
-                    if CHARS.has_key( unicode_str ) and CHARS[ unicode_str ] != 1:
+                    if unicode_str in CHARS and CHARS[ unicode_str ] != 1:
                         unicode_str = CHARS[ unicode_str ]
 
-                if CHARS.has_key( unicode_str ) == False:
+                if unicode_str not in CHARS:
                     # print missing chars for whitelist inclusion
                     # if i.has_attr('glyph-name'):
                     #     print('Skipping character with glyph name: ' + i['glyph-name']+'')
@@ -338,16 +338,16 @@ def svg_to_txt():
 
             for j in char_1:
                 c_1 = j
-                if CHARS.has_key( c_1 ) and CHARS[ c_1 ] != 1:
+                if c_1 in CHARS and CHARS[ c_1 ] != 1:
                     c_1 = CHARS[ c_1 ]
                 
-                if font_glyphs.has_key( c_1 ) == True and CHARS.has_key( c_1 ) == True:
+                if c_1 in font_glyphs and c_1 in CHARS:
                     for k in char_2:
                         c_2 = k
-                        if CHARS.has_key( c_2 ) and CHARS[ c_2 ] != 1:
+                        if c_2 in CHARS and CHARS[ c_2 ] != 1:
                             c_2 = CHARS[ c_2 ]
                         
-                        if font_glyphs.has_key( c_2 ) == True and CHARS.has_key( c_2 ) == True:
+                        if c_2 in font_glyphs and c_2 in CHARS:
                             out += '2|' + c_1 + '|' + c_2 + '|' + char_offset  + '\n'
 
         out += '3'
