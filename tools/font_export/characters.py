@@ -929,3 +929,15 @@ CHARS['≥'] = '8805'
 
 CHARS['8364'] = 1
 CHARS['€'] = '8364'
+
+# Loop through the Inuktitut characters to add them to the CHARS dictionary
+# See https://decodeunicode.org/en/u+1400#:~:text=UNICODE%20BLOCK%20U%2B01400%20%E2%80%94%20U%2B0167F
+for i in range(5120, 5759):
+    CHARS[str(i)] = 1
+    CHARS[chr(i)] = str(i)
+
+# Loop through the extended Inuktitut characters to add them to the CHARS dictionary
+# See https://decodeunicode.org/en/u+18B0#:~:text=UNICODE%20BLOCK%20U,ABORIGINAL%20SYLLABICS%20EXTENDED
+for i in range(6320, 6399):
+    CHARS[str(i)] = 1
+    CHARS[chr(i)] = str(i)
